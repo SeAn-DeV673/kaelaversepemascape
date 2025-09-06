@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Survivors - Online Action Survival Game</title>
+    <meta name="description" content="Play Monster Survivors, an exciting action survival game where you battle endless waves of monsters in a thrilling adventure.">
+    <link rel="canonical" href="https://kaelaverse-pemascape.com/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'apple-blue': '#007AFF',
+                        'apple-green': '#34C759',
+                        'apple-indigo': '#5856D6',
+                        'apple-orange': '#FF9500',
+                        'apple-pink': '#FF2D55',
+                        'apple-purple': '#AF52DE',
+                        'apple-red': '#FF3B30',
+                        'apple-teal': '#5AC8FA',
+                        'apple-yellow': '#FFCC00',
+                        'apple-gray': '#8E8E93',
+                        'apple-gray-2': '#AEAEB2',
+                        'apple-gray-3': '#C7C7CC',
+                        'apple-gray-4': '#D1D1D6',
+                        'apple-gray-5': '#E5E5EA',
+                        'apple-gray-6': '#F2F2F7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        .game-container {
+            aspect-ratio: 16/9;
+            max-height: 80vh;
+        }
+        @media (max-width: 640px) {
+            .game-container {
+                aspect-ratio: 16/9;
+                height: 50vh;
+            }
+        }
+        /* Active navigation link styles */
+        .nav-link.active {
+            color: #3B82F6; /* blue-600 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold mr-2">KV</div>
+                        <span class="text-xl font-bold text-blue-600">Kaelaverse <span class="text-indigo-600">Pemascape</span></span>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-blue-600 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#games" class="nav-link font-medium text-gray-600 hover:text-blue-600">Game</a>
+                    <a href="#categories" class="nav-link font-medium text-gray-600 hover:text-blue-600">Category</a>
+                    <a href="#featured" class="nav-link font-medium text-gray-600 hover:text-blue-600">Featured</a>
+                    <a href="#how-to-play" class="nav-link font-medium text-gray-600 hover:text-blue-600">How to Play</a>
+                    <a href="#tips" class="nav-link font-medium text-gray-600 hover:text-blue-600">Tips</a>
+                </nav>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden mt-4 pb-2">
+                <nav class="flex flex-col space-y-3">
+                    <a href="#games" class="nav-link font-medium text-gray-600 hover:text-blue-600 py-1">Game</a>
+                    <a href="#categories" class="nav-link font-medium text-gray-600 hover:text-blue-600 py-1">Category</a>
+                    <a href="#featured" class="nav-link font-medium text-gray-600 hover:text-blue-600 py-1">Featured</a>
+                    <a href="#how-to-play" class="nav-link font-medium text-gray-600 hover:text-blue-600 py-1">How to Play</a>
+                    <a href="#tips" class="nav-link font-medium text-gray-600 hover:text-blue-600 py-1">Tips</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-indigo-600 to-blue-500 text-white py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center">Monster Survivors</h1>
+            <p class="text-lg md:text-xl text-center mt-2 md:mt-4 max-w-3xl mx-auto">Survive endless waves of monsters in this action-packed adventure game!</p>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-6 md:py-8">
+        <!-- Featured Games Carousel -->
+        <section id="featured" class="mb-8">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Featured Game</h2>
+                <div class="flex space-x-2">
+                    <button class="w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:bg-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button class="w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:bg-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="game-container w-full mx-auto">
+                    <iframe src="https://cloud.onlinegames.io/games/2025/unity/monster-survivors/index-og.html" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen></iframe>
+                </div>
+                <div class="p-4 md:p-6 bg-gray-50 border-t border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-xl">Monster Survivors</h3>
+                            <p class="text-sm text-gray-600">Action Survival Game</p>
+                        </div>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-md font-medium hover:bg-blue-700">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Game Categories -->
+        <section id="categories" class="mb-8">
+            <div class="flex flex-wrap gap-3 justify-center">
+                <a href="#" class="px-4 py-2 bg-white rounded-full shadow-md text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">Exclusive</a>
+                <a href="#" class="px-4 py-2 bg-white rounded-full shadow-md text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">Trending</a>
+                <a href="#" class="px-4 py-2 bg-white rounded-full shadow-md text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">Hidden Gems</a>
+                <a href="#" class="px-4 py-2 bg-white rounded-full shadow-md text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">Top Performer</a>
+                <a href="#" class="px-4 py-2 bg-white rounded-full shadow-md text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">In-Game Purchase</a>
+                <a href="#" class="px-4 py-2 bg-white rounded-full shadow-md text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">Collection</a>
+            </div>
+        </section>
+        
+        <!-- Search and Filters -->
+        <section class="mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold">Game</h2>
+                </div>
+                <div class="w-full md:w-auto flex items-center">
+                    <div class="relative w-full md:w-64">
+                        <input type="text" placeholder="Search Game" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Cards Grid -->
+        <section id="games" class="mb-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Game Card 1 - Monster Survivors -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="relative pb-[56.25%] overflow-hidden bg-blue-100 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="absolute h-24 w-24 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Monster Survivors</h3>
+                        <p class="text-sm text-gray-600 mb-3">Action Survival</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Editor's Pick</span>
+                            <button class="text-blue-600 hover:text-blue-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+        </section>
+        
+        <!-- About Monster Survivors -->
+        <section class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-blue-600">About Monster Survivors</h2>
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <p class="mb-4">Monster Survivors is an exciting action survival game where you face endless waves of monsters in a thrilling adventure. Test your skills, upgrade your character, and see how long you can survive!</p>
+                <p class="mb-4">In this fast-paced game, you'll need quick reflexes and strategic thinking to overcome the increasingly difficult challenges. Collect power-ups, unlock new abilities, and become the ultimate survivor!</p>
+                <p>The game features stunning graphics, immersive sound effects, and addictive gameplay that will keep you coming back for more. Are you ready to take on the monster hordes?</p>
+            </div>
+        </section>
+
+        <!-- Game Features -->
+        <section class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-blue-600">Game Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-blue-600">Endless Action</h3>
+                    </div>
+                    <p>Face wave after wave of unique monsters with increasing difficulty.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-green-600">Character Upgrades</h3>
+                    </div>
+                    <p>Collect experience points to level up and enhance your abilities.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center mr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-orange-600">Power-ups</h3>
+                    </div>
+                    <p>Discover and collect various power-ups to gain an edge against your enemies.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-pink-600">Unique Environments</h3>
+                    </div>
+                    <p>Explore different maps with unique challenges and obstacles.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-purple-600">Leaderboards</h3>
+                    </div>
+                    <p>Compete with players worldwide to achieve the highest score and longest survival time.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center mr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-teal-600">Achievements</h3>
+                    </div>
+                    <p>Complete special challenges to unlock achievements and rewards.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Play -->
+        <section id="how-to-play" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-blue-600">How to Play</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3 text-blue-600 font-bold">1</div>
+                            <h3 class="font-bold text-lg">Movement</h3>
+                        </div>
+                        <p class="mb-4 pl-11">Use WASD or arrow keys to move your character around the map.</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3 text-blue-600 font-bold">2</div>
+                            <h3 class="font-bold text-lg">Aim</h3>
+                        </div>
+                        <p class="mb-4 pl-11">Use your mouse to aim in the direction you want to attack.</p>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3 text-blue-600 font-bold">3</div>
+                            <h3 class="font-bold text-lg">Collect & Upgrade</h3>
+                        </div>
+                        <p class="mb-4 pl-11">Gather experience orbs from defeated enemies to level up and choose new abilities.</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3 text-blue-600 font-bold">4</div>
+                            <h3 class="font-bold text-lg">Survive</h3>
+                        </div>
+                        <p class="pl-11">Stay alive as long as possible while facing increasingly difficult waves of monsters.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips and Strategies -->
+        <section id="tips" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-blue-600">Tips and Strategies</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 text-green-600 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <p>Keep moving to avoid being surrounded by monsters.</p>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 text-green-600 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <p>Prioritize upgrades that complement your playstyle.</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 text-green-600 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <p>Don't ignore defensive abilities - they can be just as important as offensive ones.</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 text-green-600 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <p>Use the environment to your advantage by funneling enemies through narrow passages.</p>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 text-green-600 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <p>Focus on eliminating the most dangerous enemies first.</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 text-green-600 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <p>Don't be afraid to retreat and regroup when overwhelmed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-blue-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-blue-600 font-bold mr-2">KV</div>
+                    <span class="text-xl font-bold">Kaelaverse <span class="text-blue-300">Pemascape</span></span>
+                </div>
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#" class="hover:text-blue-300">About</a>
+                    <a href="#" class="hover:text-blue-300">Privacy</a>
+                    <a href="#" class="hover:text-blue-300">Terms</a>
+                    <a href="#" class="hover:text-blue-300">Contact</a>
+                </div>
+                <div>
+                    <p>&copy; 2025 Kaelaverse Pemascape. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Mobile menu toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Close mobile menu when clicking on a link
+                const mobileLinks = mobileMenu.querySelectorAll('a');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+            
+            // Active navigation link functionality
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Set initial active link
+            setActiveLink();
+            
+            // Update active link on scroll
+            window.addEventListener('scroll', setActiveLink);
+            
+            function setActiveLink() {
+                let scrollPosition = window.scrollY + 100; // Offset for better UX
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
